@@ -52,7 +52,7 @@ function adicionar(carrinho, produtoId, qtd) {
 
   for (let item of carrinho) {
     if (item.produtoId === produtoId) {
-      item.qtd += qtd;
+      item.quantidade += qtd;
       return;
     }
   }
@@ -151,4 +151,14 @@ for (let i = 0; i < historicoPedidos.length; i++) {
     }
     console.log(`Total do Pedido ${i + 1}: R$ ${historicoPedidos[i].total.toFixed(2)}`);
 }
+
+//---- SORTEIO PROMO ----
+function sorteioPromo(listaProdutos) {
+  if (!Array.isArray(listaProdutos) || listaProdutos.length === 0) return null;
+  const index = Math.floor(Math.random() * listaProdutos.length);
+  return listaProdutos[index];
+}
+
+const produtoPromocao = sorteioPromo(produtos);
+console.log("Produto em promoção:", produtoPromocao);
 
